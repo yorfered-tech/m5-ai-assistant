@@ -88,8 +88,9 @@ def solve():
         latest_result = {"text": answer[:12000], "updated": time.time()}
         return jsonify(answer=answer)
     except Exception:
+        app.logger.exception("GEMINI API ERROR")
         return jsonify(
-            error="Не удалось получить ответ от Gemini. Проверь настройки API и попробуй ещё раз."
+            error="Не удалось получить ответ от Gemini. Открой Render → Logs, чтобы посмотреть подробности ошибки."
         ), 502
 
 
